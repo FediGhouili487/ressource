@@ -1,0 +1,194 @@
+{% extends 'base_admin.html.twig' %}
+
+{% block title %}Modération Forum - Admin{% endblock %}
+
+{% block page_title %}<i class="bi bi-shield-check"></i> Modération du Forum{% endblock %}
+
+{% block top_bar %}
+<div class="d-flex justify-content-between align-items-center w-100">
+    <h2>{{ block('page_title') }}</h2>
+    <span class="badge bg-warning" style="font-size: 1rem;">
+        <i class="bi bi-exclamation-triangle"></i> 15 messages en attente
+    </span>
+</div>
+{% endblock %}
+
+{% block body %}
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <label class="form-label">Rechercher</label>
+                        <input type="text" class="form-control" placeholder="Auteur, contenu...">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Statut</label>
+                        <select class="form-select">
+                            <option>Tous</option>
+                            <option>En attente</option>
+                            <option>Approuvé</option>
+                            <option>Rejeté</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Catégorie</label>
+                        <select class="form-select">
+                            <option>Toutes</option>
+                            <option>Bien-être général</option>
+                            <option>Conseils et astuces</option>
+                            <option>Partage d'expériences</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button class="btn btn-primary w-100">
+                            <i class="bi bi-search"></i> Filtrer
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-3">
+            <div class="card-header bg-warning text-white">
+                <h5 class="mb-0"><i class="bi bi-exclamation-triangle"></i> En attente de modération</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <h6 class="mb-1">Comment gérer le stress des examens ?</h6>
+                                <p class="mb-1 text-muted">
+                                    <i class="bi bi-person"></i> Par Marie D. <span class="mx-2">•</span>
+                                    <i class="bi bi-clock"></i> Il y a 2 heures
+                                </p>
+                                <p class="mb-2">Je passe mes examens la semaine prochaine et je ressens beaucoup de stress. Avez-vous des conseils pour mieux gérer cette période ?</p>
+                            </div>
+                            <span class="badge bg-warning">En attente</span>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-sm btn-success">
+                                <i class="bi bi-check-circle"></i> Approuver
+                            </button>
+                            <button class="btn btn-sm btn-danger">
+                                <i class="bi bi-x-circle"></i> Rejeter
+                            </button>
+                            <button class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye"></i> Voir
+                            </button>
+                        </div>
+                    </div>
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <h6 class="mb-1">Techniques de méditation qui fonctionnent</h6>
+                                <p class="mb-1 text-muted">
+                                    <i class="bi bi-person"></i> Par Jean P. <span class="mx-2">•</span>
+                                    <i class="bi bi-clock"></i> Il y a 5 heures
+                                </p>
+                                <p class="mb-2">Je pratique la méditation depuis 3 mois et j'ai remarqué une nette amélioration...</p>
+                            </div>
+                            <span class="badge bg-warning">En attente</span>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-sm btn-success">
+                                <i class="bi bi-check-circle"></i> Approuver
+                            </button>
+                            <button class="btn btn-sm btn-danger">
+                                <i class="bi bi-x-circle"></i> Rejeter
+                            </button>
+                            <button class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye"></i> Voir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-list-ul"></i> Tous les messages</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Titre</th>
+                                <th>Auteur</th>
+                                <th>Date</th>
+                                <th>Catégorie</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Mon parcours de rétablissement</td>
+                                <td>Sophie L.</td>
+                                <td>15 Jan 2024</td>
+                                <td><span class="badge bg-info">Expériences</span></td>
+                                <td><span class="badge bg-success">Approuvé</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></button>
+                                    <button class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Comment gérer l'anxiété</td>
+                                <td>Pierre M.</td>
+                                <td>14 Jan 2024</td>
+                                <td><span class="badge bg-success">Conseils</span></td>
+                                <td><span class="badge bg-success">Approuvé</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></button>
+                                    <button class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-info-circle"></i> Statistiques</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Total messages :</strong> 234</p>
+                <p><strong>Approuvés :</strong> 210</p>
+                <p><strong>En attente :</strong> 15</p>
+                <p><strong>Rejetés :</strong> 9</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-lightning"></i> Actions rapides</h5>
+            </div>
+            <div class="card-body">
+                <button class="btn btn-success w-100 mb-2">
+                    <i class="bi bi-check-all"></i> Tout approuver
+                </button>
+                <button class="btn btn-warning w-100 mb-2">
+                    <i class="bi bi-exclamation-triangle"></i> Signaler un message
+                </button>
+                <button class="btn btn-info w-100 mb-2">
+                    <i class="bi bi-file-earmark-pdf"></i> Exporter rapport
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

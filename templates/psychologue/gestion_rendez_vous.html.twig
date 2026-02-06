@@ -1,0 +1,270 @@
+{% extends 'base_psychologue.html.twig' %}
+
+{% block title %}Gestion Rendez-vous - Psychologue{% endblock %}
+
+{% block nav_items %}
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_psychologue_dashboard') }}">Tableau de bord</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link active" href="{{ path('app_psychologue_gestion_rendez_vous') }}">Gestion Rendez-vous</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_psychologue_gestion_dossier_medical') }}">Dossiers Médicaux</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_psychologue_activite') }}">Activités</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_psychologue_contenu') }}">Contenus</a>
+    </li>
+{% endblock %}
+
+{% block switch_interface %}{% endblock %}
+
+{% block body %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center">
+            <h2 class="mb-0"><i class="bi bi-calendar-check"></i> Gestion des Rendez-vous</h2>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#nouveauRendezVous">
+                <i class="bi bi-plus-circle"></i> Nouveau rendez-vous
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="form-label">Date</label>
+                        <input type="date" class="form-control" value="{{ "now"|date("Y-m-d") }}">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Statut</label>
+                        <select class="form-select">
+                            <option>Tous</option>
+                            <option>Confirmé</option>
+                            <option>En attente</option>
+                            <option>Annulé</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Patient</label>
+                        <input type="text" class="form-control" placeholder="Rechercher un patient...">
+                    </div>
+                    <div class="col-md-3 d-flex align-items-end">
+                        <button class="btn btn-primary w-100">
+                            <i class="bi bi-search"></i> Filtrer
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-calendar-week"></i> Calendrier des rendez-vous</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Heure</th>
+                                <th>Patient</th>
+                                <th>Type</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>09:00</strong></td>
+                                <td>Marie Dubois</td>
+                                <td><span class="badge bg-info">Suivi</span></td>
+                                <td><span class="badge bg-success">Confirmé</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-warning">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>10:00</strong></td>
+                                <td>Jean Martin</td>
+                                <td><span class="badge bg-warning">Première</span></td>
+                                <td><span class="badge bg-warning">En attente</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-warning">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>11:00</strong></td>
+                                <td>Sophie Laurent</td>
+                                <td><span class="badge bg-info">Suivi</span></td>
+                                <td><span class="badge bg-success">Confirmé</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-warning">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>14:00</strong></td>
+                                <td>Pierre Moreau</td>
+                                <td><span class="badge bg-info">Suivi</span></td>
+                                <td><span class="badge bg-success">Confirmé</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-warning">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>15:00</strong></td>
+                                <td>Emma Bernard</td>
+                                <td><span class="badge bg-info">Suivi</span></td>
+                                <td><span class="badge bg-danger">Annulé</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-warning">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-info-circle"></i> Statistiques</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <h6>Rendez-vous aujourd'hui</h6>
+                    <div class="progress" style="height: 25px;">
+                        <div class="progress-bar bg-success" role="progressbar" style="width: 80%">8/10</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <h6>Taux de confirmation</h6>
+                    <div class="progress" style="height: 25px;">
+                        <div class="progress-bar bg-primary" role="progressbar" style="width: 85%">85%</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <h6>Taux d'annulation</h6>
+                    <div class="progress" style="height: 25px;">
+                        <div class="progress-bar bg-danger" role="progressbar" style="width: 10%">10%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-clock-history"></i> Actions rapides</h5>
+            </div>
+            <div class="card-body">
+                <button class="btn btn-primary w-100 mb-2">
+                    <i class="bi bi-calendar-plus"></i> Planifier un rendez-vous
+                </button>
+                <button class="btn btn-success w-100 mb-2">
+                    <i class="bi bi-file-earmark-pdf"></i> Exporter le planning
+                </button>
+                <button class="btn btn-info w-100 mb-2">
+                    <i class="bi bi-envelope"></i> Envoyer des rappels
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Nouveau Rendez-vous -->
+<div class="modal fade" id="nouveauRendezVous" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Nouveau rendez-vous</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Patient</label>
+                            <select class="form-select">
+                                <option>Sélectionner un patient...</option>
+                                <option>Marie Dubois</option>
+                                <option>Jean Martin</option>
+                                <option>Sophie Laurent</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Type de consultation</label>
+                            <select class="form-select">
+                                <option>Première consultation</option>
+                                <option>Consultation de suivi</option>
+                                <option>Consultation d'urgence</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Date</label>
+                            <input type="date" class="form-control">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Heure</label>
+                            <input type="time" class="form-control">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Durée (minutes)</label>
+                        <select class="form-select">
+                            <option>30</option>
+                            <option selected>45</option>
+                            <option>60</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Notes</label>
+                        <textarea class="form-control" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                <button type="button" class="btn btn-primary">Créer le rendez-vous</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,189 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Rendez-vous - Étudiant{% endblock %}
+
+{% block nav_items %}
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_dashboard') }}">Tableau de bord</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_suivi_mental') }}">Suivi Mental</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_objectif') }}">Objectif</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_forum') }}">Forum</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link active" href="{{ path('app_etudiant_rendez_vous') }}">Rendez-vous</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_activite') }}">Activités</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_contenu') }}">Contenu</a>
+    </li>
+{% endblock %}
+
+{% block switch_interface %}{% endblock %}
+
+{% block body %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center">
+            <h2 class="mb-0"><i class="bi bi-calendar-check"></i> Mes Rendez-vous</h2>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#nouveauRendezVous">
+                <i class="bi bi-plus-circle"></i> Prendre un rendez-vous
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-calendar-event"></i> Rendez-vous à venir</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h6 class="mb-1">
+                                    <i class="bi bi-person-badge text-primary"></i> Dr. Martin Dubois
+                                </h6>
+                                <p class="mb-1">
+                                    <i class="bi bi-calendar"></i> Lundi 22 Janvier 2024 à 14:00
+                                </p>
+                                <p class="mb-1">
+                                    <i class="bi bi-geo-alt"></i> Cabinet 201 - Bâtiment A
+                                </p>
+                                <small class="text-muted">Consultation de suivi</small>
+                            </div>
+                            <div>
+                                <span class="badge bg-success mb-2">Confirmé</span>
+                                <br>
+                                <button class="btn btn-sm btn-outline-danger">
+                                    <i class="bi bi-x-circle"></i> Annuler
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h6 class="mb-1">
+                                    <i class="bi bi-person-badge text-primary"></i> Dr. Sophie Laurent
+                                </h6>
+                                <p class="mb-1">
+                                    <i class="bi bi-calendar"></i> Vendredi 26 Janvier 2024 à 10:30
+                                </p>
+                                <p class="mb-1">
+                                    <i class="bi bi-geo-alt"></i> Cabinet 305 - Bâtiment B
+                                </p>
+                                <small class="text-muted">Première consultation</small>
+                            </div>
+                            <div>
+                                <span class="badge bg-warning mb-2">En attente</span>
+                                <br>
+                                <button class="btn btn-sm btn-outline-danger">
+                                    <i class="bi bi-x-circle"></i> Annuler
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-clock-history"></i> Historique</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="mb-1">Dr. Martin Dubois</h6>
+                                <p class="mb-1 text-muted">15 Janvier 2024 à 14:00</p>
+                            </div>
+                            <span class="badge bg-secondary">Terminé</span>
+                        </div>
+                    </div>
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="mb-1">Dr. Martin Dubois</h6>
+                                <p class="mb-1 text-muted">8 Janvier 2024 à 14:00</p>
+                            </div>
+                            <span class="badge bg-secondary">Terminé</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-info-circle"></i> Informations</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Durée moyenne :</strong> 45 minutes</p>
+                <p><strong>Annulation :</strong> Possible jusqu'à 24h avant</p>
+                <p><strong>Urgence :</strong> Contactez le secrétariat</p>
+                <hr>
+                <h6>Psychologues disponibles</h6>
+                <ul class="list-unstyled">
+                    <li><i class="bi bi-check-circle text-success"></i> Dr. Martin Dubois</li>
+                    <li><i class="bi bi-check-circle text-success"></i> Dr. Sophie Laurent</li>
+                    <li><i class="bi bi-check-circle text-success"></i> Dr. Pierre Moreau</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Nouveau Rendez-vous -->
+<div class="modal fade" id="nouveauRendezVous" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Prendre un rendez-vous</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">Psychologue</label>
+                        <select class="form-select">
+                            <option>Dr. Martin Dubois</option>
+                            <option>Dr. Sophie Laurent</option>
+                            <option>Dr. Pierre Moreau</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Date</label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Heure</label>
+                        <input type="time" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Motif</label>
+                        <textarea class="form-control" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                <button type="button" class="btn btn-primary">Confirmer</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

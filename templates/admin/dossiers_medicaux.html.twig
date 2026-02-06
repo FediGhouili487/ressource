@@ -1,0 +1,163 @@
+{% extends 'base_admin.html.twig' %}
+
+{% block title %}Dossiers Médicaux - Admin{% endblock %}
+
+{% block page_title %}<i class="bi bi-file-earmark-medical"></i> Gestion des Dossiers Médicaux{% endblock %}
+
+{% block body %}
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <label class="form-label">Rechercher</label>
+                        <input type="text" class="form-control" placeholder="Patient, ID...">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Psychologue</label>
+                        <select class="form-select">
+                            <option>Tous</option>
+                            <option>Dr. Martin Dubois</option>
+                            <option>Dr. Sophie Laurent</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Statut</label>
+                        <select class="form-select">
+                            <option>Tous</option>
+                            <option>Actif</option>
+                            <option>À réviser</option>
+                            <option>Archivé</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button class="btn btn-primary w-100">
+                            <i class="bi bi-search"></i> Filtrer
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-list-ul"></i> Tous les dossiers</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Patient</th>
+                                <th>Psychologue</th>
+                                <th>Date création</th>
+                                <th>Dernière consultation</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#001</td>
+                                <td><strong>Marie Dubois</strong></td>
+                                <td>Dr. Martin Dubois</td>
+                                <td>15 Oct 2023</td>
+                                <td>15 Jan 2024</td>
+                                <td><span class="badge bg-success">Actif</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></button>
+                                    <button class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#002</td>
+                                <td><strong>Jean Martin</strong></td>
+                                <td>Dr. Martin Dubois</td>
+                                <td>20 Nov 2023</td>
+                                <td>10 Jan 2024</td>
+                                <td><span class="badge bg-warning">À réviser</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></button>
+                                    <button class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#003</td>
+                                <td><strong>Sophie Laurent</strong></td>
+                                <td>Dr. Sophie Laurent</td>
+                                <td>05 Sep 2023</td>
+                                <td>12 Jan 2024</td>
+                                <td><span class="badge bg-success">Actif</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></button>
+                                    <button class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-info-circle"></i> Statistiques</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Total :</strong> 142 dossiers</p>
+                <p><strong>Actifs :</strong> 125</p>
+                <p><strong>À réviser :</strong> 12</p>
+                <p><strong>Archivés :</strong> 5</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-file-earmark-text"></i> Détails du dossier</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Informations patient</h6>
+                        <p><strong>Nom :</strong> Marie Dubois<br>
+                        <strong>Email :</strong> marie.dubois@email.com<br>
+                        <strong>Psychologue :</strong> Dr. Martin Dubois</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Historique</h6>
+                        <p><strong>Première consultation :</strong> 15 Oct 2023<br>
+                        <strong>Dernière consultation :</strong> 15 Jan 2024<br>
+                        <strong>Nombre de séances :</strong> 12</p>
+                    </div>
+                </div>
+                <hr>
+                <h6>Notes administratives</h6>
+                <textarea class="form-control" rows="3" placeholder="Ajouter des notes..."></textarea>
+                <div class="d-flex gap-2 mt-3">
+                    <button class="btn btn-primary">
+                        <i class="bi bi-save"></i> Enregistrer
+                    </button>
+                    <button class="btn btn-success">
+                        <i class="bi bi-file-earmark-pdf"></i> Exporter PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

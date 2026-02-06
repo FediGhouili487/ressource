@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Administration - Application Santé Mentale{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --admin-primary: #6C5CE7;
+            --admin-secondary: #A29BFE;
+            --admin-dark: #4834D4;
+            --admin-light: #F8F9FA;
+            --admin-sidebar: #2C3E50;
+            --admin-sidebar-hover: #34495E;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--admin-light);
+            color: #2C3E50;
+        }
+        
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 260px;
+            background: linear-gradient(180deg, var(--admin-sidebar) 0%, #1A252F 100%);
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            overflow-y: auto;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            color: white;
+        }
+        
+        .sidebar-header h4 {
+            margin: 0;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        .sidebar-menu li {
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .sidebar-menu a:hover {
+            background-color: var(--admin-sidebar-hover);
+            color: white;
+            padding-left: 2rem;
+        }
+        
+        .sidebar-menu a.active {
+            background-color: var(--admin-primary);
+            color: white;
+            border-left: 4px solid white;
+        }
+        
+        .sidebar-menu a i {
+            margin-right: 0.75rem;
+            font-size: 1.3rem;
+            width: 20px;
+        }
+        
+        .main-content-wrapper {
+            margin-left: 260px;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .top-bar {
+            background: white;
+            padding: 1rem 2rem;
+            margin: -2rem -2rem 2rem -2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .top-bar h2 {
+            margin: 0;
+            color: var(--admin-dark);
+        }
+
+        .sidebar-footer {
+            background-color: rgba(0,0,0,0.1);
+            padding: 1rem 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .main-content-wrapper { margin-left: 0; }
+        }
+    </style>
+    {% block stylesheets %}{% endblock %}
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h4><i class="bi bi-shield-check"></i> Administration</h4>
+        </div>
+        <ul class="sidebar-menu">
+            <li>
+                <a href="{{ path('app_admin_dashboard') }}" class="{% if app.request.attributes.get('_route') == 'app_admin_dashboard' %}active{% endif %}">
+                    <i class="bi bi-speedometer2"></i> Tableau de bord
+                </a>
+            </li>
+            <li>
+                <a href="{{ path('app_admin_users') }}" class="{% if app.request.attributes.get('_route') == 'app_admin_users' %}active{% endif %}">
+                    <i class="bi bi-people"></i> Utilisateurs
+                </a>
+            </li>
+            <li>
+                <a href="{{ path('app_admin_suivi_mental') }}" class="{% if app.request.attributes.get('_route') == 'app_admin_suivi_mental' %}active{% endif %}">
+                    <i class="bi bi-heart-pulse"></i> Suivi Mental
+                </a>
+            </li>
+            <li>
+                <a href="{{ path('app_admin_forum') }}" class="{% if app.request.attributes.get('_route') == 'app_admin_forum' %}active{% endif %}">
+                    <i class="bi bi-chat-dots"></i> Forum
+                </a>
+            </li>
+            <li>
+                <a href="{{ path('app_admin_rendez_vous') }}" class="{% if app.request.attributes.get('_route') == 'app_admin_rendez_vous' %}active{% endif %}">
+                    <i class="bi bi-calendar-check"></i> Rendez-vous
+                </a>
+            </li>
+            <li>
+                <a href="{{ path('app_admin_activites') }}" class="{% if app.request.attributes.get('_route') == 'app_admin_activites' %}active{% endif %}">
+                    <i class="bi bi-activity"></i> Activités
+                </a>
+            </li>
+            
+            {# --- SECTION MISE À JOUR : LIEN VERS LE CRUD RESSOURCE --- #}
+            <li>
+                <a href="{{ path('app_ressource_index') }}" class="{% if 'app_ressource' in app.request.attributes.get('_route') %}active{% endif %}">
+                    <i class="bi bi-book"></i> Gestion Contenu
+                </a>
+            </li>
+            {# -------------------------------------------------------- #}
+
+            <li>
+                <a href="{{ path('app_admin_dossiers_medicaux') }}" class="{% if app.request.attributes.get('_route') == 'app_admin_dossiers_medicaux' %}active{% endif %}">
+                    <i class="bi bi-file-earmark-medical"></i> Dossiers Médicaux
+                </a>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <a href="#" class="d-flex align-items-center text-decoration-none" style="color: rgba(255,255,255,0.8);">
+                <i class="bi bi-box-arrow-right" style="margin-right: 0.75rem;"></i>
+                <span>Déconnexion</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="main-content-wrapper">
+        <div class="top-bar">
+            {% block top_bar %}
+                <h2>{% block page_title %}Administration{% endblock %}</h2>
+            {% endblock %}
+        </div>
+
+        {% block body %}{% endblock %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    {% block javascripts %}{% endblock %}
+</body>
+</html>

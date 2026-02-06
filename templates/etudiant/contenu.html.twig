@@ -1,0 +1,251 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contenu - Étudiant{% endblock %}
+
+{% block nav_items %}
+    <li class="nav-item"><a class="nav-link" href="{{ path('app_etudiant_dashboard') }}">Tableau de bord</a></li>
+    <li class="nav-item"><a class="nav-link" href="{{ path('app_etudiant_suivi_mental') }}">Suivi Mental</a></li>
+    <li class="nav-item"><a class="nav-link" href="{{ path('app_etudiant_objectif') }}">Objectif</a></li>
+    <li class="nav-item"><a class="nav-link" href="{{ path('app_etudiant_forum') }}">Forum</a></li>
+    <li class="nav-item"><a class="nav-link" href="{{ path('app_etudiant_rendez_vous') }}">Rendez-vous</a></li>
+    <li class="nav-item"><a class="nav-link" href="{{ path('app_etudiant_activite') }}">Activités</a></li>
+    <li class="nav-item"><a class="nav-link active fw-bold border-bottom border-2 border-success" href="{{ path('app_etudiant_contenu') }}">Contenu</a></li>
+{% endblock %}
+
+{% block body %}
+<style>
+    :root {
+        --pistache: #A8E6A3;
+        --pistache-fonce: #4CAF50;
+        --pistache-clair: #e8f5e9;
+        --fond: #f8fafc;
+        --ombre: rgba(0,0,0,0.06);
+    }
+    body { background-color: var(--fond); font-family: 'Poppins', sans-serif; color: #334155; }
+
+    /* --- HERO BANNER (REMPLACEMENT PHOTO 1 & 2) --- */
+    .hero-banner {
+        background: #ffffff;
+        border-radius: 30px;
+        padding: 40px;
+        margin-bottom: 50px;
+        border: 1px solid rgba(0,0,0,0.03);
+        box-shadow: 0 10px 40px rgba(0,0,0,0.04);
+        position: relative;
+    }
+
+    .promo-card {
+        background: #4CAF50; 
+        color: white;
+        border-radius: 24px;
+        padding: 35px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Petit motif végétal discret en fond de carte */
+    .promo-card::after {
+        content: '🌿'; 
+        position: absolute;
+        bottom: -15px;
+        right: 15px;
+        font-size: 5rem;
+        opacity: 0.15;
+        transform: rotate(-15deg);
+    }
+
+    .btn-exploration {
+        background: white;
+        color: #4CAF50 !important;
+        border: none;
+        border-radius: 12px;
+        padding: 12px 28px;
+        font-weight: 700;
+        transition: 0.3s ease;
+        width: fit-content;
+        text-decoration: none;
+        margin-top: 15px;
+        display: inline-block;
+    }
+
+    .btn-exploration:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        background: #f8fef8;
+    }
+
+    .welcome-badge {
+        background: #f1f8f1;
+        color: #2e7d32;
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    /* --- RECHERCHE --- */
+    .search-container { position: relative; top: -35px; z-index: 10; }
+    .search-bar { 
+        background: white; 
+        border-radius: 20px; 
+        padding: 10px; 
+        box-shadow: 0 15px 35px rgba(0,0,0,0.07); 
+        border: 1px solid #eef2f3; 
+    }
+    
+    /* --- LISTE DES RESSOURCES --- */
+    .resource-card { 
+        background: white; 
+        border-radius: 24px; 
+        border: none; 
+        transition: 0.3s ease; 
+        box-shadow: 0 5px 20px var(--ombre); 
+    }
+    .resource-card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
+    
+    .favorite-btn { color: #cbd5e1; cursor: pointer; font-size: 1.4rem; transition: 0.3s; }
+    .favorite-btn.active { color: #ef4444; }
+
+    .icon-box { width: 65px; height: 65px; border-radius: 18px; display: flex; align-items: center; justify-content: center; }
+    
+    .filter-pill { 
+        display: block; 
+        padding: 12px 20px; 
+        border-radius: 14px; 
+        background: white; 
+        border: 1px solid #e2e8f0; 
+        margin-bottom: 10px; 
+        text-decoration: none; 
+        color: #64748b; 
+        transition: 0.3s;
+    }
+    .filter-pill:hover, .filter-pill.active { background: var(--pistache-fonce); color: white; border-color: var(--pistache-fonce); }
+</style>
+
+<div class="container py-5">
+    {# --- NOUVELLE SECTION HERO (Inspirée de vos captures) --- #}
+    <div class="hero-banner">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-7">
+                <div class="welcome-badge">
+                    <span class="me-2">☀️</span> Bienvenue dans votre espace
+                </div>
+                <h1 class="display-4 fw-bold text-dark mb-3">Explorez votre bien-être</h1>
+                <p class="text-muted fs-5 lh-base">
+                    Découvrez des ressources sélectionnées pour vous aider à mieux gérer votre stress et votre quotidien étudiant.
+                </p>
+            </div>
+            
+            <div class="col-lg-5">
+                <div class="promo-card">
+                    <h2 class="fw-bold mb-2 h3">Prêt pour une session ?</h2>
+                    <p class="mb-3 opacity-90">Plongez dans nos guides interactifs et améliorez votre équilibre mental dès aujourd'hui.</p>
+                    <a href="#contenu-liste" class="btn-exploration">Démarrer l'Exploration</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# --- BARRE DE RECHERCHE --- #}
+    <div class="row search-container">
+        <div class="col-lg-9 mx-auto">
+            <form action="{{ path('app_etudiant_contenu') }}" method="get" class="search-bar d-flex align-items-center">
+                <i class="bi bi-search ms-3 text-muted fs-5"></i>
+                <input type="text" name="search" class="form-control border-0 bg-transparent fs-5 px-3 shadow-none" placeholder="Rechercher un sujet, une vidéo, un guide..." value="{{ app.request.query.get('search') }}">
+                <button type="submit" class="btn btn-success px-5 rounded-pill me-1 fw-bold py-2">Chercher</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row mt-4" id="contenu-liste">
+        {# --- FILTRES LATÉRAUX --- #}
+        <div class="col-lg-3">
+            <div class="sticky-top" style="top: 110px;">
+                <div class="p-4 bg-white rounded-4 shadow-sm mb-4 border-0">
+                    <h6 class="fw-bold mb-4 text-dark text-uppercase small letter-spacing-1">Catégories</h6>
+                    <nav>
+                        <a href="{{ path('app_etudiant_contenu') }}" class="filter-pill {{ not app.request.query.get('search') ? 'active' : '' }}">Tout le contenu</a>
+                        <a href="{{ path('app_etudiant_contenu', {'search': 'Article'}) }}" class="filter-pill {{ app.request.query.get('search') == 'Article' ? 'active' : '' }}">Articles & Guides</a>
+                        <a href="{{ path('app_etudiant_contenu', {'search': 'Vidéo'}) }}" class="filter-pill {{ app.request.query.get('search') == 'Vidéo' ? 'active' : '' }}">Vidéos Thérapeutiques</a>
+                        <a href="{{ path('app_etudiant_contenu', {'search': 'Podcast'}) }}" class="filter-pill {{ app.request.query.get('search') == 'Podcast' ? 'active' : '' }}">Podcasts & Audio</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        {# --- LISTE DES RÉSULTATS --- #}
+        <div class="col-lg-9">
+            <div class="row g-4">
+                {% for res in ressources %}
+                    {% set icon = 'bi-file-earmark-text' %}{% set color = '#4CAF50' %}
+                    {% if res.type == 'Vidéo' %}{% set icon = 'bi-play-circle-fill' %}{% set color = '#f43f5e' %}
+                    {% elseif res.type == 'Podcast' %}{% set icon = 'bi-mic-fill' %}{% set color = '#8b5cf6' %}{% endif %}
+
+                    <div class="col-12">
+                        <div class="resource-card p-4">
+                            <div class="row align-items-center">
+                                <div class="col-md-auto">
+                                    <div class="icon-box" style="background: {{ color }}12;">
+                                        <i class="bi {{ icon }} fs-2" style="color: {{ color }};"></i>
+                                    </div>
+                                </div>
+                                <div class="col-md ms-md-2">
+                                    <div class="d-flex align-items-center gap-3 mb-2">
+                                        <span class="badge bg-light text-dark border rounded-pill fw-normal px-3">{{ res.type }}</span>
+                                        <small class="text-muted"><i class="bi bi-calendar3 me-1"></i> {{ res.datePublication|date('d M Y') }}</small>
+                                    </div>
+                                    <h4 class="fw-bold text-dark mb-2">{{ res.titre }}</h4>
+                                    <p class="text-muted small mb-0">{{ res.description|slice(0, 160) }}...</p>
+                                </div>
+                                <div class="col-md-3 text-md-end mt-3 mt-md-0 border-start ps-md-4">
+                                    <div class="mb-3">
+                                        <div class="d-flex justify-content-between small mb-1">
+                                            <span class="text-muted">Popularité</span>
+                                            <span class="fw-bold text-success">{{ res.nbVues }} vues</span>
+                                        </div>
+                                        <div class="progress" style="height: 6px; border-radius: 10px;">
+                                            {% set progress = (res.nbVues / 10) %}
+                                            <div class="progress-bar bg-success" style="width: {{ progress > 100 ? 100 : (progress < 8 ? 8 : progress) }}%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-2">
+                                        <a href="{{ path('app_etudiant_ressource_detail', {'id': res.id}) }}" class="btn btn-success w-100 py-2 rounded-3 fw-bold">Ouvrir</a>
+                                        <button class="btn btn-outline-light border shadow-sm favorite-btn px-2">
+                                            <i class="bi bi-heart"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="col-12 text-center py-5 bg-white rounded-4 shadow-sm">
+                        <i class="bi bi-search fs-1 text-muted opacity-50"></i>
+                        <p class="text-muted mt-3 fs-5">Aucun résultat ne correspond à votre recherche.</p>
+                        <a href="{{ path('app_etudiant_contenu') }}" class="btn btn-outline-success rounded-pill px-4">Réinitialiser</a>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Interaction pour les boutons favoris
+    document.querySelectorAll('.favorite-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const icon = this.querySelector('i');
+            this.classList.toggle('active');
+            icon.classList.toggle('bi-heart');
+            icon.classList.toggle('bi-heart-fill');
+        });
+    });
+</script>
+{% endblock %}

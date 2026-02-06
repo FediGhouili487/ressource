@@ -1,0 +1,160 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Suivi Mental - Étudiant{% endblock %}
+
+{% block nav_items %}
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_dashboard') }}">Tableau de bord</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link active" href="{{ path('app_etudiant_suivi_mental') }}">Suivi Mental</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_objectif') }}">Objectif</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_forum') }}">Forum</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_rendez_vous') }}">Rendez-vous</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_activite') }}">Activités</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_contenu') }}">Contenu</a>
+    </li>
+{% endblock %}
+
+{% block switch_interface %}{% endblock %}
+
+{% block body %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="mb-4"><i class="bi bi-heart-pulse"></i> Suivi Mental</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-graph-up"></i> Évolution de votre bien-être</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="wellnessChart" height="100"></canvas>
+                <p class="text-muted mt-3">Graphique représentant l'évolution de votre état mental sur les 30 derniers jours</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-clipboard-data"></i> Statistiques</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <h6>Humeur moyenne</h6>
+                    <div class="progress" style="height: 25px;">
+                        <div class="progress-bar bg-success" role="progressbar" style="width: 75%">75%</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <h6>Niveau de stress</h6>
+                    <div class="progress" style="height: 25px;">
+                        <div class="progress-bar bg-warning" role="progressbar" style="width: 40%">40%</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <h6>Qualité du sommeil</h6>
+                    <div class="progress" style="height: 25px;">
+                        <div class="progress-bar bg-info" role="progressbar" style="width: 65%">65%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-journal-text"></i> Dernières entrées</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between">
+                            <h6 class="mb-1">Journal du 15 Janvier 2024</h6>
+                            <small class="text-muted">Il y a 2 jours</small>
+                        </div>
+                        <p class="mb-1">Aujourd'hui, je me sens plus détendu après la séance de méditation...</p>
+                    </div>
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between">
+                            <h6 class="mb-1">Journal du 13 Janvier 2024</h6>
+                            <small class="text-muted">Il y a 4 jours</small>
+                        </div>
+                        <p class="mb-1">J'ai noté une amélioration de mon humeur cette semaine...</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary mt-3 w-100">
+                    <i class="bi bi-plus-circle"></i> Nouvelle entrée
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-file-earmark-medical"></i> Derniers rapports</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between">
+                            <h6 class="mb-1">Rapport mensuel - Décembre 2023</h6>
+                            <small class="text-muted">15 Jan 2024</small>
+                        </div>
+                        <p class="mb-1">Rapport généré par Dr. Martin</p>
+                        <a href="#" class="btn btn-sm btn-outline-primary">Télécharger</a>
+                    </div>
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between">
+                            <h6 class="mb-1">Rapport mensuel - Novembre 2023</h6>
+                            <small class="text-muted">15 Déc 2023</small>
+                        </div>
+                        <p class="mb-1">Rapport généré par Dr. Martin</p>
+                        <a href="#" class="btn btn-sm btn-outline-primary">Télécharger</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('wellnessChart');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4'],
+            datasets: [{
+                label: 'Bien-être',
+                data: [65, 70, 68, 75],
+                borderColor: 'rgb(74, 144, 226)',
+                backgroundColor: 'rgba(74, 144, 226, 0.1)',
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true
+        }
+    });
+</script>
+{% endblock %}

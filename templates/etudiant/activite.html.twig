@@ -1,0 +1,190 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Activités - Étudiant{% endblock %}
+
+{% block nav_items %}
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_dashboard') }}">Tableau de bord</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_suivi_mental') }}">Suivi Mental</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_objectif') }}">Objectif</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_forum') }}">Forum</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_rendez_vous') }}">Rendez-vous</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link active" href="{{ path('app_etudiant_activite') }}">Activités</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_contenu') }}">Contenu</a>
+    </li>
+{% endblock %}
+
+{% block switch_interface %}{% endblock %}
+
+{% block body %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="mb-4"><i class="bi bi-activity"></i> Activités de Bien-être</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-flower1"></i> Méditation</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Sessions de méditation guidée pour réduire le stress et améliorer votre bien-être mental.</p>
+                <ul class="list-unstyled">
+                    <li><i class="bi bi-check-circle text-success"></i> Sessions quotidiennes</li>
+                    <li><i class="bi bi-check-circle text-success"></i> Durée : 15-30 min</li>
+                    <li><i class="bi bi-check-circle text-success"></i> Niveau débutant à avancé</li>
+                </ul>
+            </div>
+            <div class="card-footer">
+                <button class="btn btn-success w-100">
+                    <i class="bi bi-play-circle"></i> Commencer
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-pencil-square"></i> Journaling</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Exercices d'écriture pour explorer vos pensées et émotions de manière structurée.</p>
+                <ul class="list-unstyled">
+                    <li><i class="bi bi-check-circle text-success"></i> Prompts quotidiens</li>
+                    <li><i class="bi bi-check-circle text-success"></i> Suivi de l'humeur</li>
+                    <li><i class="bi bi-check-circle text-success"></i> Réflexion personnelle</li>
+                </ul>
+            </div>
+            <div class="card-footer">
+                <button class="btn btn-primary w-100">
+                    <i class="bi bi-journal-text"></i> Commencer
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-breathe"></i> Exercices de Respiration</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Techniques de respiration pour gérer l'anxiété et améliorer la concentration.</p>
+                <ul class="list-unstyled">
+                    <li><i class="bi bi-check-circle text-success"></i> Techniques variées</li>
+                    <li><i class="bi bi-check-circle text-success"></i> Sessions courtes</li>
+                    <li><i class="bi bi-check-circle text-success"></i> Guidé par audio</li>
+                </ul>
+            </div>
+            <div class="card-footer">
+                <button class="btn btn-info text-white w-100">
+                    <i class="bi bi-play-circle"></i> Commencer
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-warning text-white">
+                <h5 class="mb-0"><i class="bi bi-lightbulb"></i> Exercices Cognitifs</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Activités pour entraîner votre cerveau et améliorer votre bien-être mental.</p>
+                <ul class="list-unstyled">
+                    <li><i class="bi bi-check-circle text-success"></i> Puzzles et énigmes</li>
+                    <li><i class="bi bi-check-circle text-success"></i> Exercices de mémoire</li>
+                    <li><i class="bi bi-check-circle text-success"></i> Défis quotidiens</li>
+                </ul>
+            </div>
+            <div class="card-footer">
+                <button class="btn btn-warning text-white w-100">
+                    <i class="bi bi-play-circle"></i> Commencer
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="bi bi-heart"></i> Relaxation</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Sessions de relaxation profonde pour réduire la tension et améliorer le sommeil.</p>
+                <ul class="list-unstyled">
+                    <li><i class="bi bi-check-circle text-success"></i> Musique apaisante</li>
+                    <li><i class="bi bi-check-circle text-success"></i> Visualisation guidée</li>
+                    <li><i class="bi bi-check-circle text-success"></i> Techniques de détente</li>
+                </ul>
+            </div>
+            <div class="card-footer">
+                <button class="btn btn-danger w-100">
+                    <i class="bi bi-play-circle"></i> Commencer
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                <h5 class="mb-0"><i class="bi bi-people"></i> Groupes de Parole</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Rejoignez des groupes de discussion pour partager et échanger avec d'autres étudiants.</p>
+                <ul class="list-unstyled">
+                    <li><i class="bi bi-check-circle text-success"></i> Sessions hebdomadaires</li>
+                    <li><i class="bi bi-check-circle text-success"></i> Animé par un professionnel</li>
+                    <li><i class="bi bi-check-circle text-success"></i> Environnement bienveillant</li>
+                </ul>
+            </div>
+            <div class="card-footer">
+                <button class="btn w-100" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                    <i class="bi bi-calendar-plus"></i> S'inscrire
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-trophy"></i> Mes Progrès</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <h3 class="text-primary">12</h3>
+                        <p class="text-muted">Sessions complétées</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h3 class="text-success">5</h3>
+                        <p class="text-muted">Jours consécutifs</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h3 class="text-info">8h</h3>
+                        <p class="text-muted">Temps total</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h3 class="text-warning">3</h3>
+                        <p class="text-muted">Badges obtenus</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

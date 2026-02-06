@@ -1,0 +1,160 @@
+{% extends 'base_admin.html.twig' %}
+
+{% block title %}Gestion Rendez-vous - Admin{% endblock %}
+
+{% block page_title %}<i class="bi bi-calendar-check"></i> Gestion des Rendez-vous{% endblock %}
+
+{% block body %}
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="form-label">Date</label>
+                        <input type="date" class="form-control" value="{{ "now"|date("Y-m-d") }}">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Psychologue</label>
+                        <select class="form-select">
+                            <option>Tous</option>
+                            <option>Dr. Martin Dubois</option>
+                            <option>Dr. Sophie Laurent</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Statut</label>
+                        <select class="form-select">
+                            <option>Tous</option>
+                            <option>Confirmé</option>
+                            <option>En attente</option>
+                            <option>Annulé</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 d-flex align-items-end">
+                        <button class="btn btn-primary w-100">
+                            <i class="bi bi-search"></i> Filtrer
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-calendar-week"></i> Tous les rendez-vous</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Date/Heure</th>
+                                <th>Patient</th>
+                                <th>Psychologue</th>
+                                <th>Type</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>22 Jan 2024</strong><br>09:00 - 09:45</td>
+                                <td>Marie Dubois</td>
+                                <td>Dr. Martin Dubois</td>
+                                <td><span class="badge bg-info">Suivi</span></td>
+                                <td><span class="badge bg-success">Confirmé</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></button>
+                                    <button class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger"><i class="bi bi-x-circle"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>22 Jan 2024</strong><br>10:00 - 10:45</td>
+                                <td>Jean Martin</td>
+                                <td>Dr. Martin Dubois</td>
+                                <td><span class="badge bg-warning">Première</span></td>
+                                <td><span class="badge bg-warning">En attente</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></button>
+                                    <button class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger"><i class="bi bi-x-circle"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>22 Jan 2024</strong><br>11:00 - 11:45</td>
+                                <td>Sophie Laurent</td>
+                                <td>Dr. Sophie Laurent</td>
+                                <td><span class="badge bg-info">Suivi</span></td>
+                                <td><span class="badge bg-success">Confirmé</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></button>
+                                    <button class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger"><i class="bi bi-x-circle"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-info-circle"></i> Statistiques</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Aujourd'hui :</strong> 12 rendez-vous</p>
+                <p><strong>Cette semaine :</strong> 45 rendez-vous</p>
+                <p><strong>Ce mois :</strong> 89 rendez-vous</p>
+                <hr>
+                <p><strong>Confirmés :</strong> 75</p>
+                <p><strong>En attente :</strong> 8</p>
+                <p><strong>Annulés :</strong> 6</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-graph-up"></i> Évolution des rendez-vous</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="rdvChart" height="60"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('rdvChart');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4'],
+            datasets: [{
+                label: 'Rendez-vous',
+                data: [18, 22, 20, 25],
+                backgroundColor: 'rgba(74, 144, 226, 0.8)'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true
+        }
+    });
+</script>
+{% endblock %}

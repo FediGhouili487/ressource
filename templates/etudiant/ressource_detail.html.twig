@@ -1,0 +1,153 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ ressource.titre }}{% endblock %}
+
+{% block nav_items %}
+    <li class="nav-item"><a class="nav-link" href="{{ path('app_etudiant_dashboard') }}">Tableau de bord</a></li>
+    <li class="nav-item"><a class="nav-link" href="{{ path('app_etudiant_suivi_mental') }}">Suivi Mental</a></li>
+    <li class="nav-item"><a class="nav-link" href="{{ path('app_etudiant_objectif') }}">Objectif</a></li>
+    <li class="nav-item"><a class="nav-link" href="{{ path('app_etudiant_forum') }}">Forum</a></li>
+    <li class="nav-item"><a class="nav-link" href="{{ path('app_etudiant_rendez_vous') }}">Rendez-vous</a></li>
+    <li class="nav-item"><a class="nav-link" href="{{ path('app_etudiant_activite') }}">Activités</a></li>
+    <li class="nav-item"><a class="nav-link active fw-bold border-bottom border-2 border-success" href="{{ path('app_etudiant_contenu') }}">Contenu</a></li>
+{% endblock %}
+
+{% block body %}
+<div class="article-premium">
+    {# --- 1. HERO SECTION (L'image de fond) --- #}
+    <div class="hero-section position-relative">
+        <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1493612276216-ee3925520721?q=80&w=1964&auto=format&fit=crop');"></div>
+        <div class="hero-overlay"></div>
+        
+        <div class="container h-100 position-relative d-flex flex-column justify-content-center align-items-center text-center text-white">
+            <span class="badge glass-badge mb-3 text-uppercase">
+                <i class="bi bi-bookmark-fill me-2"></i>{{ ressource.categorie.nom|default(ressource.type) }}
+            </span>
+            <h1 class="display-4 fw-bold mb-3 text-shadow">{{ ressource.titre }}</h1>
+            <div class="d-flex gap-3 small opacity-90">
+                <span><i class="bi bi-calendar3 me-1 text-success"></i> {{ ressource.datePublication|date('d M Y') }}</span>
+                <span><i class="bi bi-eye me-1 text-success"></i> {{ ressource.nbVues|default(0) }} vues</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container py-5">
+        <div class="row mt-n6">
+            {# --- 2. SIDEBAR GAUCHE (Navigation) --- #}
+            <div class="col-lg-3 d-none d-lg-block">
+                <div class="sticky-top shadow-sm p-4 rounded-4 bg-white border-0" style="top: 100px;">
+                    <h6 class="fw-bold text-uppercase text-muted small mb-3">Navigation</h6>
+                    <ul class="nav flex-column gap-2 sidebar-nav">
+                        <li><a href="#intro" class="nav-link p-0 text-dark small"><i class="bi bi-info-circle me-2"></i>Description</a></li>
+                        <li><a href="#media" class="nav-link p-0 text-dark small"><i class="bi bi-play-circle me-2"></i>Contenu multimédia</a></li>
+                        <hr>
+                        <li><a href="{{ path('app_etudiant_contenu') }}" class="text-success small text-decoration-none fw-bold"><i class="bi bi-arrow-left"></i> Retour au catalogue</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            {# --- 3. CONTENU CENTRAL (La carte blanche "Premium") --- #}
+            <div class="col-lg-6">
+                <div class="main-card shadow-lg border-0 rounded-5 p-4 p-md-5 mb-5 bg-white">
+                    
+                    {# Détection intelligente du type de ressource #}
+                    {% set type_clean = ressource.type|lower|trim %}
+
+                    <div id="media" class="mb-5">
+                        {% if type_clean in ['vidéo', 'video'] %}
+                            {# --- AFFICHAGE VIDÉO --- #}
+                            {% set videoId = '' %}
+                            {% if 'v=' in ressource.lien %}
+                                {% set videoId = ressource.lien|split('v=')|last|split('&')|first %}
+                            {% elseif 'youtu.be/' in ressource.lien %}
+                                {% set videoId = ressource.lien|split('youtu.be/')|last|split('?')|first %}
+                            {% endif %}
+                            
+                            <div class="video-wrapper shadow rounded-4 overflow-hidden">
+                                <div class="ratio ratio-16x9">
+                                    <iframe src="https://www.youtube.com/embed/{{ videoId|trim }}" allowfullscreen></iframe>
+                                </div>
+                            </div>
+                        {% else %}
+                            {# --- AFFICHAGE IMAGE PAR DÉFAUT (ARTICLE) --- #}
+                            <div class="article-header-img rounded-4 mb-4 shadow-sm position-relative overflow-hidden" style="height: 250px; background: url('https://images.unsplash.com/photo-1454165833767-027ff33027ef?q=80&w=2070&auto=format&fit=crop') center/cover;">
+                                <div class="overlay-gradient w-100 h-100 d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-journal-text text-white display-1 opacity-25"></i>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    {# Texte de description #}
+                    <div id="intro" class="article-text fs-5 text-secondary mb-5">
+                        <h4 class="text-dark fw-bold mb-4 border-start border-4 border-success ps-3">Description détaillée</h4>
+                        <p class="lh-lg">{{ ressource.description|default('Aucune description disponible.')|nl2br }}</p>
+                    </div>
+
+                    {# --- BOUTON D'ACCÈS À L'ARTICLE (CORRIGÉ) --- #}
+                    {% if ressource.lien is not empty %}
+                        <div class="cta-source p-4 rounded-4 bg-light border-start border-4 border-success shadow-sm">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-circle-success me-3">
+                                    <i class="bi bi-link-45deg fs-4"></i>
+                                </div>
+                                <h6 class="fw-bold text-dark mb-0">Ressource externe</h6>
+                            </div>
+                            <p class="small text-muted mb-4">Cette ressource contient un contenu externe. Cliquez ci-dessous pour y accéder.</p>
+                            <a href="{{ ressource.lien }}" target="_blank" class="btn btn-success btn-lg rounded-pill px-5 shadow-sm w-100 w-md-auto hover-lift">
+                                <i class="bi bi-box-arrow-up-right me-2"></i>Consulter le contenu
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            {# --- 4. COLONNE DROITE (Infos & Aide) --- #}
+            <div class="col-lg-3">
+                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                    <h6 class="fw-bold mb-3 text-uppercase small text-muted letter-spacing-1">Catégorie</h6>
+                    <div class="tag-badge-modern">
+                        #{{ ressource.categorie.nom|default('Santé')|replace({' ': ''}) }}
+                    </div>
+                </div>
+                
+                <div class="card bg-dark text-white border-0 shadow-lg rounded-4 overflow-hidden help-card">
+                    <div class="card-body p-4 text-center z-index-1">
+                        <h5 class="fw-bold mb-3">Besoin d'aide ?</h5>
+                        <p class="small mb-4 opacity-75">Rejoignez notre forum communautaire pour échanger librement.</p>
+                        <a href="{{ path('app_etudiant_forum') }}" class="btn btn-success fw-bold w-100 rounded-pill py-2">Aller au forum</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Hero & Structure */
+    .hero-section { height: 480px; overflow: hidden; }
+    .hero-bg { position: absolute; top:0; left:0; width:100%; height:100%; background-size: cover; background-position: center; transition: transform 0.5s ease; }
+    .hero-overlay { position: absolute; top:0; left:0; width:100%; height:100%; background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.8)); }
+    .mt-n6 { margin-top: -180px !important; }
+    
+    /* Elements Design */
+    .glass-badge { background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); color: white; border: 1px solid rgba(255,255,255,0.2); padding: 8px 20px; font-weight: 600; letter-spacing: 1px; }
+    .main-card { border-top: 6px solid #198754 !important; transition: transform 0.3s ease; }
+    .overlay-gradient { background: rgba(0,0,0,0.3); }
+    
+    /* Buttons & Links */
+    .hover-lift:hover { transform: translateY(-3px); box-shadow: 0 8px 15px rgba(25, 135, 84, 0.3) !important; }
+    .icon-circle-success { width: 40px; height: 40px; background: #198754; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .tag-badge-modern { background: #f0fdf4; color: #198754; padding: 10px 20px; border-radius: 12px; font-weight: 700; border: 1px dashed #198754; display: inline-block; }
+    
+    /* Navigation Sidebar */
+    .sidebar-nav .nav-link { transition: 0.3s; }
+    .sidebar-nav .nav-link:hover { color: #198754 !important; transform: translateX(5px); font-weight: 600; }
+    .text-shadow { text-shadow: 2px 4px 12px rgba(0,0,0,0.6); }
+    .letter-spacing-1 { letter-spacing: 1px; }
+
+    /* Cards Help */
+    .help-card { background: linear-gradient(135deg, #1a1a1a 0%, #333 100%); position: relative; }
+    .z-index-1 { position: relative; z-index: 1; }
+</style>
+{% endblock %}

@@ -1,0 +1,216 @@
+{% extends 'base_admin.html.twig' %}
+
+{% block title %}Suivi Mental - Admin{% endblock %}
+
+{% block page_title %}<i class="bi bi-heart-pulse"></i> Suivi Mental - Vue globale{% endblock %}
+
+{% block body %}
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <label class="form-label">Rechercher un étudiant</label>
+                        <input type="text" class="form-control" placeholder="Nom, email...">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Période</label>
+                        <select class="form-select">
+                            <option>7 derniers jours</option>
+                            <option>30 derniers jours</option>
+                            <option>3 derniers mois</option>
+                            <option>Tout</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">État</label>
+                        <select class="form-select">
+                            <option>Tous</option>
+                            <option>Amélioration</option>
+                            <option>Stable</option>
+                            <option>Attention requise</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button class="btn btn-primary w-100">
+                            <i class="bi bi-search"></i> Filtrer
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-graph-up"></i> Évolution globale du bien-être</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="globalChart" height="80"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-pie-chart"></i> Répartition par état</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="stateChart" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-list-ul"></i> Suivi par étudiant</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Étudiant</th>
+                                <th>Humeur moyenne</th>
+                                <th>Niveau de stress</th>
+                                <th>Qualité sommeil</th>
+                                <th>Dernière entrée</th>
+                                <th>État</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Marie Dubois</strong></td>
+                                <td>
+                                    <div class="progress" style="height: 20px;">
+                                        <div class="progress-bar bg-success" style="width: 75%">75%</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="progress" style="height: 20px;">
+                                        <div class="progress-bar bg-warning" style="width: 40%">40%</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="progress" style="height: 20px;">
+                                        <div class="progress-bar bg-info" style="width: 65%">65%</div>
+                                    </div>
+                                </td>
+                                <td>Il y a 2 jours</td>
+                                <td><span class="badge bg-success">Bien</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye"></i> Voir détails
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Jean Martin</strong></td>
+                                <td>
+                                    <div class="progress" style="height: 20px;">
+                                        <div class="progress-bar bg-warning" style="width: 55%">55%</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="progress" style="height: 20px;">
+                                        <div class="progress-bar bg-danger" style="width: 70%">70%</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="progress" style="height: 20px;">
+                                        <div class="progress-bar bg-warning" style="width: 45%">45%</div>
+                                    </div>
+                                </td>
+                                <td>Il y a 5 jours</td>
+                                <td><span class="badge bg-warning">Attention</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye"></i> Voir détails
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sophie Laurent</strong></td>
+                                <td>
+                                    <div class="progress" style="height: 20px;">
+                                        <div class="progress-bar bg-success" style="width: 80%">80%</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="progress" style="height: 20px;">
+                                        <div class="progress-bar bg-success" style="width: 30%">30%</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="progress" style="height: 20px;">
+                                        <div class="progress-bar bg-success" style="width: 75%">75%</div>
+                                    </div>
+                                </td>
+                                <td>Aujourd'hui</td>
+                                <td><span class="badge bg-success">Excellent</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye"></i> Voir détails
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Graphique global
+    const ctx1 = document.getElementById('globalChart');
+    new Chart(ctx1, {
+        type: 'line',
+        data: {
+            labels: ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4'],
+            datasets: [{
+                label: 'Moyenne bien-être',
+                data: [65, 70, 68, 75],
+                borderColor: 'rgb(74, 144, 226)',
+                backgroundColor: 'rgba(74, 144, 226, 0.1)',
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true
+        }
+    });
+
+    // Graphique en camembert
+    const ctx2 = document.getElementById('stateChart');
+    new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+            labels: ['Excellent', 'Bien', 'Stable', 'Attention'],
+            datasets: [{
+                data: [45, 60, 30, 15],
+                backgroundColor: [
+                    'rgb(80, 200, 120)',
+                    'rgb(74, 144, 226)',
+                    'rgb(243, 156, 18)',
+                    'rgb(231, 76, 60)'
+                ]
+            }]
+        }
+    });
+</script>
+{% endblock %}

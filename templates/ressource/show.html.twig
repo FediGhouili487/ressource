@@ -1,0 +1,111 @@
+{% extends 'base_admin.html.twig' %}
+
+{% block title %}Détails : {{ ressource.titre }} - Mental Up{% endblock %}
+
+{% block body %}
+<style>
+    .show-container {
+        background: white;
+        border-radius: 25px;
+        padding: 2.5rem;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+        max-width: 900px;
+        margin: 2rem auto;
+    }
+    .info-label {
+        color: #6c757d;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .info-value {
+        color: #2c3e50;
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+    }
+    .badge-type {
+        background: #e8f5e9;
+        color: #2e7d32;
+        padding: 0.5rem 1rem;
+        border-radius: 10px;
+        font-weight: bold;
+    }
+    .resource-image-preview {
+        width: 100%;
+        max-height: 300px;
+        object-fit: cover;
+        border-radius: 20px;
+        margin-bottom: 2rem;
+    }
+    .stats-pill {
+        background: #f8f9fa;
+        padding: 10px 20px;
+        border-radius: 50px;
+        border: 1px solid #eee;
+    }
+</style>
+
+<div class="container py-4">
+    {# Fil d'ariane / Retour #}
+    <div class="mb-4">
+        <a href="{{ path('app_ressource_index') }}" class="text-decoration-none text-muted small">
+            <i class="bi bi-arrow-left me-1"></i> Retour à la liste des ressources
+        </a>
+    </div>
+
+    <div class="show-container">
+        <div class="d-flex justify-content-between align-items-start mb-4">
+            <h2 class="section-title fw-bold mb-0">{{ ressource.titre }}</h2>
+            <span class="badge-type"><i class="bi bi-tag-fill me-2"></i>{{ ressource.type }}</span>
+        </div>
+
+        {% if ressource.image %}
+            <img src="{{ ressource.image }}" alt="{{ ressource.titre }}" class="resource-image-preview shadow-sm">
+        {% endif %}
+
+        <div class="row">
+            <div class="col-md-12">
+                <p class="info-label"><i class="bi bi-text-paragraph"></i> Description</p>
+                <div class="info-value p-3 bg-light rounded-4">
+                    {{ ressource.description|nl2br }}
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <p class="info-label"><i class="bi bi-link-45deg"></i> Lien de la ressource</p>
+                <div class="info-value">
+                    <a href="{{ ressource.lien }}" target="_blank" class="text-success text-decoration-none">
+                        {{ ressource.lien|default('Aucun lien disponible') }} <i class="bi bi-box-arrow-up-right ms-1 small"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <p class="info-label"><i class="bi bi-calendar3"></i> Date de création</p>
+                <div class="info-value">
+                    {{ ressource.datePublication ? ressource.datePublication|date('d/m/Y à H:i') : 'Non planifiée' }}
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-4 opacity-50">
+
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="stats-pill text-muted small">
+                <i class="bi bi-eye-fill me-2 text-success"></i> <strong>{{ ressource.nbVues }}</strong> vues au total
+            </div>
+
+            <div class="d-flex gap-2">
+                <a href="{{ path('app_ressource_edit', {'id': ressource.id}) }}" class="btn btn-outline-success border-2 rounded-pill px-4">
+                    <i class="bi bi-pencil me-2"></i> Modifier
+                </a>
+                {{ include('ressource/_delete_form.html.twig') }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,206 @@
+{% extends 'base_psychologue.html.twig' %}
+
+{% block title %}Mon Profil - Psychologue{% endblock %}
+
+{% block nav_items %}
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_psychologue_dashboard') }}">Tableau de bord</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_psychologue_gestion_rendez_vous') }}">Gestion Rendez-vous</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_psychologue_gestion_dossier_medical') }}">Dossiers Médicaux</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_psychologue_activite') }}">Activités</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_psychologue_contenu') }}">Contenus</a>
+    </li>
+{% endblock %}
+
+{% block body %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="mb-4"><i class="bi bi-person-badge"></i> Mon Profil</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <div class="mb-3">
+                    <img src="https://via.placeholder.com/150" alt="Photo de profil" class="rounded-circle" style="width: 150px; height: 150px; object-fit: cover;">
+                </div>
+                <h4>Dr. Martin Dubois</h4>
+                <p class="text-muted">Psychologue</p>
+                <button class="btn btn-outline-primary w-100 mb-2">
+                    <i class="bi bi-camera"></i> Changer la photo
+                </button>
+                <div class="mt-3">
+                    <p class="mb-1"><strong>Membre depuis :</strong></p>
+                    <p class="text-muted">10 Septembre 2023</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-pencil-square"></i> Informations professionnelles</h5>
+            </div>
+            <div class="card-body">
+                <form>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="prenom" class="form-label">Prénom</label>
+                            <input type="text" class="form-control" id="prenom" value="Martin">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="nom" class="form-label">Nom</label>
+                            <input type="text" class="form-control" id="nom" value="Dubois">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email professionnel</label>
+                        <input type="email" class="form-control" id="email" value="martin.dubois@email.com">
+                    </div>
+                    <div class="mb-3">
+                        <label for="telephone" class="form-label">Téléphone</label>
+                        <input type="tel" class="form-control" id="telephone" value="06 12 34 56 78">
+                    </div>
+                    <div class="mb-3">
+                        <label for="specialite" class="form-label">Spécialité</label>
+                        <input type="text" class="form-control" id="specialite" value="Thérapie cognitive et comportementale">
+                    </div>
+                    <div class="mb-3">
+                        <label for="adresse" class="form-label">Adresse du cabinet</label>
+                        <textarea class="form-control" id="adresse" rows="2">123 Rue de la Santé, 75001 Paris</textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="numeroOrdre" class="form-label">Numéro d'ordre</label>
+                        <input type="text" class="form-control" id="numeroOrdre" value="ADELI 75 12 345 67">
+                    </div>
+                    <hr>
+                    <h6 class="mb-3">Changer le mot de passe</h6>
+                    <div class="mb-3">
+                        <label for="currentPassword" class="form-label">Mot de passe actuel</label>
+                        <input type="password" class="form-control" id="currentPassword">
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="newPassword" class="form-label">Nouveau mot de passe</label>
+                            <input type="password" class="form-control" id="newPassword">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="confirmPassword" class="form-label">Confirmer le mot de passe</label>
+                            <input type="password" class="form-control" id="confirmPassword">
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i> Enregistrer les modifications
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary">
+                            <i class="bi bi-x-circle"></i> Annuler
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-calendar"></i> Disponibilités</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label">Jours de consultation</label>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="lundi" checked>
+                                <label class="form-check-label" for="lundi">Lundi</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mardi" checked>
+                                <label class="form-check-label" for="mardi">Mardi</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mercredi" checked>
+                                <label class="form-check-label" for="mercredi">Mercredi</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="jeudi" checked>
+                                <label class="form-check-label" for="jeudi">Jeudi</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="vendredi" checked>
+                                <label class="form-check-label" for="vendredi">Vendredi</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="samedi">
+                                <label class="form-check-label" for="samedi">Samedi</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="dimanche">
+                                <label class="form-check-label" for="dimanche">Dimanche</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="heureDebut" class="form-label">Heure de début</label>
+                        <input type="time" class="form-control" id="heureDebut" value="09:00">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="heureFin" class="form-label">Heure de fin</label>
+                        <input type="time" class="form-control" id="heureFin" value="18:00">
+                    </div>
+                </div>
+                <button type="button" class="btn btn-primary">
+                    <i class="bi bi-check-circle"></i> Enregistrer les disponibilités
+                </button>
+            </div>
+        </div>
+        
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-gear"></i> Préférences</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label">Langue</label>
+                    <select class="form-select">
+                        <option selected>Français</option>
+                        <option>English</option>
+                        <option>Español</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Notifications par email</label>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="notifEmail" checked>
+                        <label class="form-check-label" for="notifEmail">Recevoir les notifications par email</label>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Notifications push</label>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="notifPush" checked>
+                        <label class="form-check-label" for="notifPush">Activer les notifications push</label>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-primary">
+                    <i class="bi bi-check-circle"></i> Enregistrer les préférences
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

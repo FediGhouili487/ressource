@@ -1,0 +1,171 @@
+{% extends 'base_admin.html.twig' %}
+
+{% block title %}Curation des Ressources - Admin{% endblock %}
+
+{% block page_title %}
+    <i class="bi bi-journal-check text-success"></i> Gestion du Catalogue de Contenu
+{% endblock %}
+
+{% block body %}
+{# 1. IMPORTATION INDISPENSABLE POUR LE GRAPHIQUE #}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    :root {
+        --pistache: #A8E6A3;
+        --pistache-fonce: #4CAF50;
+        --fond: #f4f7f6;
+        --ombre-douce: 0 10px 25px rgba(0,0,0,0.05);
+    }
+
+    body { background-color: var(--fond); font-family: 'Poppins', sans-serif; }
+
+    /* Cartes de statistiques (Style Capture d'écran) */
+    .stat-mini-card {
+        background: white; border-radius: 16px; padding: 20px;
+        border: none; box-shadow: var(--ombre-douce);
+        transition: transform 0.3s;
+        height: 100%;
+    }
+
+    /* Conteneur de la courbe */
+    .chart-container {
+        background: white; border-radius: 20px; padding: 20px;
+        box-shadow: var(--ombre-douce); height: 100%;
+    }
+
+    /* Badges Type */
+    .badge-video { background: #e0f2f1; color: #00897b; padding: 5px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; }
+    .badge-article { background: #e8f5e9; color: #2e7d32; padding: 5px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; }
+
+    .btn-add {
+        background: #4CAF50; color: white; border: none; border-radius: 12px;
+        padding: 12px 24px; font-weight: 600;
+    }
+</style>
+
+<div class="container-fluid py-4">
+    
+    {# --- SECTION DU HAUT : STATS + COURBE --- #}
+    <div class="row mb-4 g-4">
+        <div class="col-lg-4">
+            <div class="row g-3">
+                <div class="col-12">
+                    <div class="stat-mini-card d-flex align-items-center gap-3">
+                        <div class="rounded-circle bg-success bg-opacity-10 p-3"><i class="bi bi-files text-success fs-4"></i></div>
+                        <div><h3 class="mb-0 fw-bold">13</h3><small class="text-muted">Total Ressources</small></div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="stat-mini-card d-flex align-items-center gap-3">
+                        <div class="rounded-circle bg-primary bg-opacity-10 p-3"><i class="bi bi-eye text-primary fs-4"></i></div>
+                        <div><h3 class="mb-0 fw-bold">4180</h3><small class="text-muted">Vues cumulées</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="chart-container">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="fw-bold text-dark mb-0">Performance des Guides</h6>
+                    <span class="badge bg-light text-dark rounded-pill">Vues par ressource</span>
+                </div>
+                <div style="height: 160px;">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# --- SECTION DU BAS : LE TABLEAU --- #}
+    <div class="bg-white rounded-4 shadow-sm p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="search-wrapper w-50">
+                <input type="text" class="form-control bg-light border-0 py-2 ps-3" placeholder="Rechercher par titre...">
+            </div>
+            <button class="btn btn-add" data-bs-toggle="modal" data-bs-target="#addModal">
+                <i class="bi bi-plus-lg me-2"></i> Créer un Contenu
+            </button>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr class="text-muted small">
+                        <th>RESSOURCE</th>
+                        <th>TYPE & CATÉGORIE</th>
+                        <th>STATS</th>
+                        <th>ÉTAT</th>
+                        <th class="text-end">ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {# BOUCLE SUR VOS RESSOURCES RÉELLES #}
+                    {% for res in ressources %}
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <img src="https://via.placeholder.com/40" class="rounded-2" alt="">
+                                <div>
+                                    <span class="fw-bold d-block">{{ res.titre }}</span>
+                                    <small class="text-muted">ID: #{{ res.id }} • {{ res.datePublication|date('d/m/Y') }}</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge-{{ res.type|lower == 'vidéo' ? 'video' : 'article' }}">
+                                {{ res.type }}
+                            </span>
+                            <div class="small text-muted mt-1">{{ res.categorie.nom|default('Santé') }}</div>
+                        </td>
+                        <td><i class="bi bi-eye me-1"></i> {{ res.nbVues|default(0) }} vues</td>
+                        <td><span class="text-success small fw-bold">● Publié</span></td>
+                        <td class="text-end">
+                            <button class="btn btn-link text-dark"><i class="bi bi-three-dots-vertical"></i></button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{# 3. LE SCRIPT POUR GÉNÉRER LA COURBE #}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+        
+        // On récupère les titres et les vues depuis Twig pour le graphique
+        const labels = [{% for res in ressources %}"{{ res.titre }}",{% endfor %}];
+        const dataVues = [{% for res in ressources %}{{ res.nbVues|default(0) }},{% endfor %}];
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Vues',
+                    data: dataVues,
+                    borderColor: '#4CAF50',
+                    backgroundColor: 'rgba(76, 175, 80, 0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 3,
+                    pointRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { display: false },
+                    y: { beginAtZero: true, grid: { color: '#f0f0f0' } }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

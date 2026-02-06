@@ -1,0 +1,172 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Objectif - Étudiant{% endblock %}
+
+{% block nav_items %}
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_dashboard') }}">Tableau de bord</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_suivi_mental') }}">Suivi Mental</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link active" href="{{ path('app_etudiant_objectif') }}">Objectif</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_forum') }}">Forum</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_rendez_vous') }}">Rendez-vous</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link " href="{{ path('app_etudiant_activite') }}">Activités</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_contenu') }}">Contenu</a>
+    </li>
+{% endblock %}
+{% block switch_interface %}{% endblock %}
+
+{% block body %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="mb-4"><i class="bi bi-bullseye"></i> Mes Objectifs</h2>
+    </div>
+</div>
+
+<!-- Bouton ajouter objectif -->
+<div class="row mb-4">
+    <div class="col-12 text-end">
+        <button class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Nouvel Objectif
+        </button>
+    </div>
+</div>
+
+<!-- Liste des objectifs -->
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 border-success">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-check2-circle"></i> Bien-être mental</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">
+                    Pratiquer la méditation au moins 10 minutes par jour.
+                </p>
+
+                <div class="progress mb-3">
+                    <div class="progress-bar bg-success" style="width: 70%">
+                        70%
+                    </div>
+                </div>
+
+                <ul class="list-unstyled">
+                    <li><i class="bi bi-calendar-check text-success"></i> Durée : 30 jours</li>
+                    <li><i class="bi bi-flag text-success"></i> Statut : En cours</li>
+                </ul>
+            </div>
+            <div class="card-footer d-flex justify-content-between">
+                <button class="btn btn-outline-success btn-sm">
+                    <i class="bi bi-pencil"></i> Modifier
+                </button>
+                <button class="btn btn-outline-danger btn-sm">
+                    <i class="bi bi-trash"></i> Supprimer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 border-primary">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-book"></i> Études</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">
+                    Réviser 2 heures par jour pour améliorer mes résultats.
+                </p>
+
+                <div class="progress mb-3">
+                    <div class="progress-bar bg-primary" style="width: 45%">
+                        45%
+                    </div>
+                </div>
+
+                <ul class="list-unstyled">
+                    <li><i class="bi bi-calendar-check text-primary"></i> Durée : 60 jours</li>
+                    <li><i class="bi bi-flag text-primary"></i> Statut : En cours</li>
+                </ul>
+            </div>
+            <div class="card-footer d-flex justify-content-between">
+                <button class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-pencil"></i> Modifier
+                </button>
+                <button class="btn btn-outline-danger btn-sm">
+                    <i class="bi bi-trash"></i> Supprimer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 border-secondary">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0"><i class="bi bi-award"></i> Mode de vie</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">
+                    Dormir au moins 7 heures par nuit pendant une semaine.
+                </p>
+
+                <div class="progress mb-3">
+                    <div class="progress-bar bg-secondary" style="width: 100%">
+                        100%
+                    </div>
+                </div>
+
+                <ul class="list-unstyled">
+                    <li><i class="bi bi-calendar-check text-secondary"></i> Durée : 7 jours</li>
+                    <li><i class="bi bi-flag-fill text-success"></i> Statut : Terminé</li>
+                </ul>
+            </div>
+            <div class="card-footer text-center">
+                <span class="badge bg-success">
+                    <i class="bi bi-trophy"></i> Objectif atteint
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Résumé -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-graph-up"></i> Résumé des Objectifs</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <h3 class="text-primary">6</h3>
+                        <p class="text-muted">Objectifs créés</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h3 class="text-success">3</h3>
+                        <p class="text-muted">Objectifs complétés</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h3 class="text-warning">2</h3>
+                        <p class="text-muted">En cours</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h3 class="text-danger">1</h3>
+                        <p class="text-muted">En retard</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

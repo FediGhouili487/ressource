@@ -1,0 +1,126 @@
+{% extends 'base_psychologue.html.twig' %}
+
+{% block title %}Gestion activité - Psychologue{% endblock %}
+
+{% block nav_items %}
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_psychologue_dashboard') }}">Tableau de bord</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link " href="{{ path('app_psychologue_gestion_rendez_vous') }}">Gestion Rendez-vous</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_psychologue_gestion_dossier_medical') }}">Dossiers Médicaux</a>
+    </li>
+    <li class="nav-item ">
+        <a class="nav-link active" href="{{ path('app_psychologue_activite') }}">Activités</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_psychologue_contenu') }}">Contenus</a>
+    </li>
+{% endblock %}
+
+{% block top_bar %}
+<div class="d-flex justify-content-between align-items-center w-100">
+    <h2>{{ block('page_title') }}</h2>
+    <button class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Ajouter une activité
+    </button>
+</div>
+{% endblock %}
+
+{% block body %}
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-flower1"></i> Méditation</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Participants :</strong> 45</p>
+                <p><strong>Sessions complétées :</strong> 234</p>
+                <p><strong>Note moyenne :</strong> 4.5/5</p>
+                <div class="d-flex gap-2 mt-3">
+                    <button class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-pencil"></i> Modifier
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger">
+                        <i class="bi bi-trash"></i> Supprimer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-pencil-square"></i> Journaling</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Participants :</strong> 38</p>
+                <p><strong>Sessions complétées :</strong> 189</p>
+                <p><strong>Note moyenne :</strong> 4.3/5</p>
+                <div class="d-flex gap-2 mt-3">
+                    <button class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-pencil"></i> Modifier
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger">
+                        <i class="bi bi-trash"></i> Supprimer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-breathe"></i> Respiration</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Participants :</strong> 52</p>
+                <p><strong>Sessions complétées :</strong> 312</p>
+                <p><strong>Note moyenne :</strong> 4.7/5</p>
+                <div class="d-flex gap-2 mt-3">
+                    <button class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-pencil"></i> Modifier
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger">
+                        <i class="bi bi-trash"></i> Supprimer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-graph-up"></i> Statistiques des activités</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <h4 class="text-primary">1,234</h4>
+                        <p class="text-muted">Sessions totales</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h4 class="text-success">135</h4>
+                        <p class="text-muted">Participants actifs</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h4 class="text-info">4.5</h4>
+                        <p class="text-muted">Note moyenne</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h4 class="text-warning">6</h4>
+                        <p class="text-muted">Activités disponibles</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

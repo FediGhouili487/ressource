@@ -1,0 +1,159 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Forum - Étudiant{% endblock %}
+
+{% block nav_items %}
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_dashboard') }}">Tableau de bord</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_suivi_mental') }}">Suivi Mental</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_objectif') }}">Objectif</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link active" href="{{ path('app_etudiant_forum') }}">Forum</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_rendez_vous') }}">Rendez-vous</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_activite') }}">Activités</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_etudiant_contenu') }}">Contenu</a>
+    </li>
+{% endblock %}
+
+{% block switch_interface %}{% endblock %}
+
+{% block body %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center">
+            <h2 class="mb-0"><i class="bi bi-chat-dots"></i> Forum</h2>
+            <button class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Nouveau sujet
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-list"></i> Catégories</h5>
+            </div>
+            <div class="list-group list-group-flush">
+                <a href="#" class="list-group-item list-group-item-action active">
+                    <i class="bi bi-house"></i> Tous les sujets
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="bi bi-heart"></i> Bien-être général
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="bi bi-lightbulb"></i> Conseils et astuces
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="bi bi-people"></i> Partage d'expériences
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="bi bi-question-circle"></i> Questions
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <h5 class="mb-1">
+                            <a href="#" class="text-decoration-none">Comment gérer le stress des examens ?</a>
+                        </h5>
+                        <p class="text-muted mb-0">
+                            <i class="bi bi-person"></i> Par Marie D. <span class="mx-2">•</span>
+                            <i class="bi bi-clock"></i> Il y a 2 heures
+                        </p>
+                    </div>
+                    <span class="badge bg-primary">Bien-être général</span>
+                </div>
+                <p class="mb-2">Je passe mes examens la semaine prochaine et je ressens beaucoup de stress. Avez-vous des conseils pour mieux gérer cette période ?</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="badge bg-light text-dark"><i class="bi bi-chat"></i> 12 réponses</span>
+                        <span class="badge bg-light text-dark ms-2"><i class="bi bi-eye"></i> 45 vues</span>
+                    </div>
+                    <a href="#" class="btn btn-sm btn-outline-primary">Lire la suite</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <h5 class="mb-1">
+                            <a href="#" class="text-decoration-none">Techniques de méditation qui fonctionnent</a>
+                        </h5>
+                        <p class="text-muted mb-0">
+                            <i class="bi bi-person"></i> Par Jean P. <span class="mx-2">•</span>
+                            <i class="bi bi-clock"></i> Il y a 5 heures
+                        </p>
+                    </div>
+                    <span class="badge bg-success">Conseils et astuces</span>
+                </div>
+                <p class="mb-2">Je pratique la méditation depuis 3 mois et j'ai remarqué une nette amélioration de mon bien-être. Voici les techniques qui m'ont le plus aidé...</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="badge bg-light text-dark"><i class="bi bi-chat"></i> 8 réponses</span>
+                        <span class="badge bg-light text-dark ms-2"><i class="bi bi-eye"></i> 78 vues</span>
+                    </div>
+                    <a href="#" class="btn btn-sm btn-outline-primary">Lire la suite</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <h5 class="mb-1">
+                            <a href="#" class="text-decoration-none">Mon parcours de rétablissement</a>
+                        </h5>
+                        <p class="text-muted mb-0">
+                            <i class="bi bi-person"></i> Par Sophie L. <span class="mx-2">•</span>
+                            <i class="bi bi-clock"></i> Il y a 1 jour
+                        </p>
+                    </div>
+                    <span class="badge bg-info">Partage d'expériences</span>
+                </div>
+                <p class="mb-2">Je voulais partager mon expérience pour encourager ceux qui traversent des moments difficiles. Il y a un an, je...</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="badge bg-light text-dark"><i class="bi bi-chat"></i> 25 réponses</span>
+                        <span class="badge bg-light text-dark ms-2"><i class="bi bi-eye"></i> 156 vues</span>
+                    </div>
+                    <a href="#" class="btn btn-sm btn-outline-primary">Lire la suite</a>
+                </div>
+            </div>
+        </div>
+
+        <nav aria-label="Page navigation">
+            <ul class="pagination justify-content-center">
+                <li class="page-item disabled">
+                    <a class="page-link" href="#" tabindex="-1">Précédent</a>
+                </li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item">
+                    <a class="page-link" href="#">Suivant</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</div>
+{% endblock %}

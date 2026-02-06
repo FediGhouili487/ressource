@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - Mental Up</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color:rgb(151, 187, 228);
+            --secondary-color:rgb(61, 117, 80);
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg,rgb(151, 158, 188) 0%,rgb(245, 245, 245) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .register-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            max-width: 1000px;
+            width: 100%;
+        }
+        
+        .register-left {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #45B069 100%);
+            color: white;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .register-left h2 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .register-left p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .register-right {
+            padding: 3rem;
+        }
+        
+        .form-control {
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e0e0e0;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 0.2rem rgba(80, 200, 120, 0.25);
+        }
+        
+        .btn-register {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #45B069 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(80, 200, 120, 0.4);
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 2rem 0;
+            position: relative;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 45%;
+            height: 1px;
+            background: #e0e0e0;
+        }
+        
+        .divider::before {
+            left: 0;
+        }
+        
+        .divider::after {
+            right: 0;
+        }
+        
+        .social-register {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn-social {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: white;
+            transition: all 0.3s;
+        }
+        
+        .btn-social:hover {
+            border-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .role-selector {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .role-option {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .role-option:hover {
+            border-color: var(--secondary-color);
+            background: rgba(80, 200, 120, 0.05);
+        }
+        
+        .role-option.active {
+            border-color: var(--secondary-color);
+            background: rgba(80, 200, 120, 0.1);
+        }
+        img {
+            height: 250px;
+            width: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="row g-0">
+            <div class="col-md-5 register-left">
+                <img src="{{ asset('images/logo.png') }}" alt="Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                <span style="display:none;"><i class="bi bi-heart-pulse"></i></span>
+                <h2>Mental Up</h2>
+                <p>Rejoignez notre communauté</p>
+                <p class="mt-4">Créez votre compte et commencez votre parcours vers un meilleur bien-être mental avec un accompagnement personnalisé.</p>
+            </div>
+            <div class="col-md-7 register-right">
+                <h3 class="mb-4">Créer un compte</h3>
+                <form>
+                    <div class="role-selector">
+                        <div class="role-option active">
+                            <i class="bi bi-person" style="font-size: 2rem; display: block; margin-bottom: 0.5rem;"></i>
+                            <strong>Étudiant</strong>
+                        </div>
+                        <div class="role-option">
+                            <i class="bi bi-person-badge" style="font-size: 2rem; display: block; margin-bottom: 0.5rem;"></i>
+                            <strong>Psychologue</strong>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="prenom" class="form-label">Prénom</label>
+                            <input type="text" class="form-control" id="prenom" placeholder="Jean" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="nom" class="form-label">Nom</label>
+                            <input type="text" class="form-control" id="nom" placeholder="Dupont" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" placeholder="votre.email@exemple.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Mot de passe</label>
+                        <input type="password" class="form-control" id="password" placeholder="••••••••" required>
+                        <small class="text-muted">Au moins 8 caractères</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="confirmPassword" class="form-label">Confirmer le mot de passe</label>
+                        <input type="password" class="form-control" id="confirmPassword" placeholder="••••••••" required>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="terms" required>
+                        <label class="form-check-label" for="terms">
+                            J'accepte les <a href="#" class="text-decoration-none">conditions d'utilisation</a>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-register mb-3">
+                        <i class="bi bi-person-plus"></i> Créer mon compte
+                    </button>
+                    <div class="divider">
+                        <span class="text-muted">ou</span>
+                    </div>
+                    <div class="social-register mb-3">
+                        <button type="button" class="btn btn-social">
+                            <i class="bi bi-google"></i>
+                        </button>
+                        <button type="button" class="btn btn-social">
+                            <i class="bi bi-facebook"></i>
+                        </button>
+                        <button type="button" class="btn btn-social">
+                            <i class="bi bi-github"></i>
+                        </button>
+                    </div>
+                    <div class="text-center">
+                        <p class="mb-0">Déjà un compte ? <a href="{{ path('app_login') }}" class="text-decoration-none fw-bold">Se connecter</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.querySelectorAll('.role-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.role-option').forEach(opt => opt.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
