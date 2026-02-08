@@ -1,0 +1,137 @@
+{% extends 'base_admin.html.twig' %}
+
+{% block title %}Nouvelle Ressource | Admin{% endblock %}
+
+{% block page_title %}
+    <i class="bi bi-plus-circle me-2"></i>Ajouter un contenu pédagogique
+{% endblock %}
+
+{% block body %}
+<div class="container-fluid pb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-8">
+            
+            {# Fil d'Ariane #}
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ path('app_admin_ressource_index') }}" class="text-decoration-none">Gestion Contenu</a></li>
+                    <li class="breadcrumb-item active">Nouvelle ressource</li>
+                </ol>
+            </nav>
+
+            <div class="card border-0 shadow-sm overflow-hidden">
+                <div class="card-header bg-white py-3 border-bottom border-light">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-primary bg-opacity-10 p-2 rounded-3 me-3">
+                            <i class="bi bi-file-earmark-plus text-primary fs-4"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-0">Détails de la publication</h5>
+                            <small class="text-muted">Sélectionnez le format approprié (Podcast, E-book, etc.) pour votre contenu.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+                        
+                        <div class="row g-4">
+                            {# Titre #}
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Titre de la ressource</label>
+                                {{ form_widget(form.titre, {'attr': {'class': 'form-control form-control-lg bg-light border-0', 'placeholder': 'Ex: Méditation guidée pour le sommeil'}}) }}
+                                {{ form_errors(form.titre) }}
+                            </div>
+
+                            {# Thématique #}
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold"><i class="bi bi-collection me-2 text-muted"></i>Thématique</label>
+                                {{ form_widget(form.categorie, {'attr': {'class': 'form-select bg-light border-0'}}) }}
+                                {{ form_errors(form.categorie) }}
+                            </div>
+
+                            {# Format avec badges explicatifs #}
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">
+                                    <i class="bi bi-layers me-2 text-muted"></i>Format du contenu
+                                </label>
+                                {{ form_widget(form.type, {'attr': {'class': 'form-select bg-light border-0'}}) }}
+                                <div class="form-text mt-2 small">
+                                    <span class="badge bg-secondary-subtle text-dark me-1"><i class="bi bi-file-text"></i> Article</span>
+                                    <span class="badge bg-secondary-subtle text-dark me-1"><i class="bi bi-play-btn"></i> Vidéo</span>
+                                    <span class="badge bg-secondary-subtle text-dark me-1"><i class="bi bi-mic"></i> Podcast</span>
+                                    <span class="badge bg-secondary-subtle text-dark"><i class="bi bi-book"></i> E-book</span>
+                                </div>
+                                {{ form_errors(form.type) }}
+                            </div>
+
+                            {# Description #}
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Description détaillée</label>
+                                {{ form_widget(form.description, {'attr': {'class': 'form-control bg-light border-0', 'rows': '5', 'placeholder': 'Décrivez le contenu ici...'}}) }}
+                                {{ form_errors(form.description) }}
+                            </div>
+
+                            {# Image #}
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold"><i class="bi bi-image me-2 text-muted"></i>URL de l'image</label>
+                                {{ form_widget(form.image, {'attr': {'class': 'form-control bg-light border-0', 'placeholder': 'vignette.jpg'}}) }}
+                                {{ form_errors(form.image) }}
+                            </div>
+
+                            {# Lien #}
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold"><i class="bi bi-link-45deg me-2 text-muted"></i>Lien (Lien YouTube, Drive ou PDF)</label>
+                                {{ form_widget(form.lien, {'attr': {'class': 'form-control bg-light border-0', 'placeholder': 'https://...'}}) }}
+                                {{ form_errors(form.lien) }}
+                            </div>
+                        </div>
+
+                        {# Actions #}
+                        <div class="d-flex align-items-center justify-content-between mt-5 pt-4 border-top">
+                            <a href="{{ path('app_admin_ressource_index') }}" class="btn btn-link text-muted text-decoration-none">
+                                <i class="bi bi-arrow-left me-2"></i>Retour à la liste
+                            </a>
+                            <div class="d-flex gap-2">
+                                <button type="reset" class="btn btn-outline-secondary px-4">Réinitialiser</button>
+                                <button type="submit" class="btn btn-primary px-5 shadow-sm fw-bold">
+                                    <i class="bi bi-check-lg me-2"></i>Publier maintenant
+                                </button>
+                            </div>
+                        </div>
+
+                    {{ form_end(form) }}
+                </div>
+            </div>
+            
+            <div class="mt-4 p-3 bg-info bg-opacity-10 border border-info border-opacity-10 rounded-3">
+                <small class="text-info-emphasis d-flex align-items-center">
+                    <i class="bi bi-info-circle-fill me-2"></i>
+                    Les formats **Podcast** et **E-book** nécessitent un lien valide (URL) vers le fichier source.
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .form-control:focus, .form-select:focus {
+        background-color: #fff !important;
+        border-color: var(--admin-primary) !important;
+        box-shadow: 0 0 0 0.25rem rgba(108, 92, 231, 0.1) !important;
+    }
+    
+    .breadcrumb-item + .breadcrumb-item::before {
+        content: "\F138";
+        font-family: "bootstrap-icons";
+        font-size: 0.8rem;
+    }
+
+    .badge {
+        font-weight: 500;
+        padding: 0.5em 0.8em;
+    }
+</style>
+{% endblock %}

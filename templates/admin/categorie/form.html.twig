@@ -1,0 +1,66 @@
+{% extends 'base_admin.html.twig' %}
+
+{% block title %}
+    {{ editMode ? 'Modifier la catégorie' : 'Nouvelle catégorie' }} | Admin
+{% endblock %} {# <-- C'était ici l'erreur, il fallait un endblock #}
+
+{% block page_title %}Contenu Pédagogique{% endblock %}
+
+{% block body %}
+<div class="container-fluid pb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-6">
+            
+            <div class="card border-0 shadow-sm overflow-hidden mt-4">
+                <div class="card-header bg-white py-3 border-bottom border-light">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-dark bg-opacity-10 p-2 rounded-3 me-3">
+                            <i class="bi bi-tag-fill text-dark fs-4"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-0">{{ editMode ? 'Modifier la catégorie' : 'Créer une catégorie' }}</h5>
+                            <small class="text-muted">Gestion thématique de votre contenu.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+                        <div class="row g-4">
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Nom de la catégorie</label>
+                                {{ form_widget(form.nom, {'attr': {'class': 'form-control form-control-lg bg-light border-0'}}) }}
+                                {{ form_errors(form.nom) }}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Description</label>
+                                {{ form_widget(form.description, {'attr': {'class': 'form-control bg-light border-0', 'rows': '4'}}) }}
+                                {{ form_errors(form.description) }}
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center justify-content-between mt-5 pt-4 border-top">
+                            <a href="{{ path('app_admin_ressource_index') }}" class="btn btn-link text-muted text-decoration-none">
+                                <i class="bi bi-arrow-left me-2"></i>Annuler
+                            </a>
+                            <button type="submit" class="btn btn-dark px-5 shadow-sm fw-bold">
+                                <i class="bi bi-check-lg me-2"></i>{{ editMode ? 'Mettre à jour' : 'Enregistrer' }}
+                            </button>
+                        </div>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .form-control:focus {
+        background-color: #fff !important;
+        border: 1px solid #212529 !important;
+        box-shadow: 0 0 0 0.25rem rgba(33, 37, 41, 0.1) !important;
+    }
+</style>
+{% endblock %}

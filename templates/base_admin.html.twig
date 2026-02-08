@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Administration - Application Santé Mentale{% endblock %}</title>
+    <title>{% block title %}Administration - Santé Mentale{% endblock %}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <style>
@@ -47,7 +46,6 @@
         .sidebar-header h4 {
             margin: 0;
             font-weight: bold;
-            color: white;
         }
         
         .sidebar-menu {
@@ -55,11 +53,6 @@
             padding: 0;
             margin: 0;
             flex: 1;
-            overflow-y: auto;
-        }
-        
-        .sidebar-menu li {
-            border-bottom: 1px solid rgba(255,255,255,0.05);
         }
         
         .sidebar-menu a {
@@ -86,7 +79,7 @@
         .sidebar-menu a i {
             margin-right: 0.75rem;
             font-size: 1.3rem;
-            width: 20px;
+            width: 25px;
         }
         
         .main-content-wrapper {
@@ -108,6 +101,7 @@
         .top-bar h2 {
             margin: 0;
             color: var(--admin-dark);
+            font-weight: 600;
         }
 
         .sidebar-footer {
@@ -126,7 +120,7 @@
 <body>
     <div class="sidebar">
         <div class="sidebar-header">
-            <h4><i class="bi bi-shield-check"></i> Administration</h4>
+            <h4><i class="bi bi-shield-check"></i> Admin</h4>
         </div>
         <ul class="sidebar-menu">
             <li>
@@ -134,39 +128,44 @@
                     <i class="bi bi-speedometer2"></i> Tableau de bord
                 </a>
             </li>
+
             <li>
                 <a href="{{ path('app_admin_users') }}" class="{% if app.request.attributes.get('_route') == 'app_admin_users' %}active{% endif %}">
                     <i class="bi bi-people"></i> Utilisateurs
                 </a>
             </li>
+
+            {# --- SECTION FUSIONNÉE : GESTION DU CONTENU (RESSOURCES + CATÉGORIES) --- #}
+            <li>
+                <a href="{{ path('app_admin_ressource_index') }}" 
+                   class="{% if 'app_admin_ressource' in app.request.attributes.get('_route') or 'app_admin_categorie' in app.request.attributes.get('_route') %}active{% endif %}">
+                    <i class="bi bi-grid-1x2-fill"></i> Gestion Contenu
+                </a>
+            </li>
+
             <li>
                 <a href="{{ path('app_admin_suivi_mental') }}" class="{% if app.request.attributes.get('_route') == 'app_admin_suivi_mental' %}active{% endif %}">
                     <i class="bi bi-heart-pulse"></i> Suivi Mental
                 </a>
             </li>
+
             <li>
                 <a href="{{ path('app_admin_forum') }}" class="{% if app.request.attributes.get('_route') == 'app_admin_forum' %}active{% endif %}">
                     <i class="bi bi-chat-dots"></i> Forum
                 </a>
             </li>
+
             <li>
                 <a href="{{ path('app_admin_rendez_vous') }}" class="{% if app.request.attributes.get('_route') == 'app_admin_rendez_vous' %}active{% endif %}">
                     <i class="bi bi-calendar-check"></i> Rendez-vous
                 </a>
             </li>
+
             <li>
                 <a href="{{ path('app_admin_activites') }}" class="{% if app.request.attributes.get('_route') == 'app_admin_activites' %}active{% endif %}">
                     <i class="bi bi-activity"></i> Activités
                 </a>
             </li>
-            
-            {# --- SECTION MISE À JOUR : LIEN VERS LE CRUD RESSOURCE --- #}
-            <li>
-                <a href="{{ path('app_ressource_index') }}" class="{% if 'app_ressource' in app.request.attributes.get('_route') %}active{% endif %}">
-                    <i class="bi bi-book"></i> Gestion Contenu
-                </a>
-            </li>
-            {# -------------------------------------------------------- #}
 
             <li>
                 <a href="{{ path('app_admin_dossiers_medicaux') }}" class="{% if app.request.attributes.get('_route') == 'app_admin_dossiers_medicaux' %}active{% endif %}">
@@ -174,8 +173,9 @@
                 </a>
             </li>
         </ul>
+
         <div class="sidebar-footer">
-            <a href="#" class="d-flex align-items-center text-decoration-none" style="color: rgba(255,255,255,0.8);">
+            <a href="/" class="d-flex align-items-center text-decoration-none" style="color: rgba(255,255,255,0.8);">
                 <i class="bi bi-box-arrow-right" style="margin-right: 0.75rem;"></i>
                 <span>Déconnexion</span>
             </a>
@@ -188,6 +188,17 @@
                 <h2>{% block page_title %}Administration{% endblock %}</h2>
             {% endblock %}
         </div>
+
+        {# Affichage des messages flash #}
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="alert alert-{{ label == 'danger' ? 'danger' : 'success' }} alert-dismissible fade show shadow-sm" role="alert">
+                    <i class="bi {{ label == 'danger' ? 'bi-exclamation-triangle' : 'bi-check-circle' }} me-2"></i>
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endfor %}
 
         {% block body %}{% endblock %}
     </div>

@@ -1,0 +1,144 @@
+{% extends 'base_admin.html.twig' %}
+
+{% block title %}Gestion du Contenu et Catégories{% endblock %}
+
+{% block page_title %}Contenu Pédagogique{% endblock %}
+
+{% block body %}
+<div class="container-fluid">
+    
+    {# --- SECTION 1 : RESSOURCES MÉDICALES --- #}
+    <div class="row mb-4 align-items-center">
+        <div class="col">
+            <h3 class="fw-bold">Ressources Médicales</h3>
+            <p class="text-muted">Gérez les articles, vidéos, podcasts et guides de santé mentale.</p>
+        </div>
+        <div class="col-auto">
+            <a href="{{ path('app_admin_ressource_new') }}" class="btn btn-primary shadow-sm px-4">
+                <i class="bi bi-plus-lg me-1"></i> Nouvelle Ressource
+            </a>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-5">
+        <div class="card-body p-4">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Titre</th>
+                            <th>Catégorie</th>
+                            <th>Format</th>
+                            <th>Popularité</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for ressource in ressources %}
+                        <tr>
+                            <td>
+                                <div class="fw-bold text-dark">{{ ressource.titre }}</div>
+                                <small class="text-muted">Publié le {{ ressource.datePublication|date('d/m/Y') }}</small>
+                            </td>
+                            <td>
+                                <span class="badge bg-secondary-subtle text-secondary px-3 border border-secondary-subtle">
+                                    {{ ressource.categorie ? ressource.categorie.nom : 'Non classé' }}
+                                </span>
+                            </td>
+                            <td>
+                                {# --- AFFICHAGE DYNAMIQUE DES TYPES --- #}
+                                {% if ressource.type == 'Video' %}
+                                    <span class="text-danger fw-medium"><i class="bi bi-play-circle-fill me-1"></i> Vidéo</span>
+                                {% elseif ressource.type == 'Podcast' %}
+                                    <span class="text-info fw-medium"><i class="bi bi-mic-fill me-1"></i> Podcast</span>
+                                {% elseif ressource.type == 'Ebook' %}
+                                    <span class="text-success fw-medium"><i class="bi bi-journal-bookmark-fill me-1"></i> E-book</span>
+                                {% else %}
+                                    <span class="text-primary fw-medium"><i class="bi bi-file-text-fill me-1"></i> Article</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center text-muted">
+                                    <i class="bi bi-eye-fill me-2"></i>
+                                    <span>{{ ressource.nbVues|default(0) }} vues</span>
+                                </div>
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group">
+                                    <a href="{{ path('app_admin_ressource_edit', {id: ressource.id}) }}" class="btn btn-outline-warning btn-sm border-0" title="Modifier">
+                                        <i class="bi bi-pencil-square fs-5"></i>
+                                    </a>
+                                    <form method="post" action="{{ path('app_admin_ressource_delete', {id: ressource.id}) }}" style="display:inline-block" onsubmit="return confirm('Supprimer cette ressource ?');">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ ressource.id) }}">
+                                        <button class="btn btn-outline-danger btn-sm border-0" title="Supprimer">
+                                            <i class="bi bi-trash3 fs-5"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-5 opacity-25">
+
+    {# --- SECTION 2 : THÉMATIQUES & CATÉGORIES --- #}
+    <div class="row mb-4 align-items-center">
+        <div class="col">
+            <h3 class="fw-bold">Thématiques & Catégories</h3>
+            <p class="text-muted">Gérez les dossiers thématiques pour classer vos ressources.</p>
+        </div>
+        <div class="col-auto">
+            <a href="{{ path('app_admin_categorie_new') }}" class="btn btn-dark shadow-sm px-4">
+                <i class="bi bi-tag-fill me-1"></i> Créer une catégorie
+            </a>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Nom de la catégorie</th>
+                            <th>Description</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for cat in categories %}
+                        <tr>
+                            <td class="fw-bold text-primary" style="width: 25%;">{{ cat.nom }}</td>
+                            <td class="text-muted small">{{ cat.description|default('Pas de description disponible.') }}</td>
+                            <td class="text-center" style="width: 15%;">
+                                <div class="btn-group">
+                                    <a href="{{ path('app_admin_categorie_edit', {id: cat.id}) }}" class="btn btn-outline-warning btn-sm border-0">
+                                        <i class="bi bi-pencil fs-5"></i>
+                                    </a>
+                                    <form method="post" action="{{ path('app_admin_categorie_delete', {id: cat.id}) }}" style="display:inline-block" onsubmit="return confirm('Attention : supprimer cette catégorie peut affecter les ressources liées. Continuer ?');">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ cat.id) }}">
+                                        <button class="btn btn-outline-danger btn-sm border-0">
+                                            <i class="bi bi-trash fs-5"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="3" class="text-center py-4 text-muted small italic">Aucune catégorie trouvée.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
